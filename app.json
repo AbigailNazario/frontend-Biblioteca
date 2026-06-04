@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "listaDeTarefas",
-    "slug": "listaDeTarefas",
+    "name": "BibliotecaApp",
+    "slug": "bibliotecaApp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

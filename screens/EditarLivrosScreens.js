@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Picker } from '@react-native-picker/picker';
 
 import {
   View,
@@ -17,6 +18,9 @@ export default function EditarLivroScreen({
 
   const { livro } = route.params;
 
+  console.log('Livro recebido:', livro);
+  console.log('ID:', livro._id);
+
   const [titulo, setTitulo] = useState(livro.titulo);
   const [autor, setAutor] = useState(livro.autor);
   const [anoPublicacao, setAnoPublicacao] = useState(
@@ -28,6 +32,8 @@ export default function EditarLivroScreen({
 
     try {
 
+      console.log('Atualizando livro:', livro._id);
+
       await api.put(`/${livro._id}`, {
         titulo,
         autor,
@@ -35,12 +41,17 @@ export default function EditarLivroScreen({
         status
       });
 
-      alert('Livro atualizado!');
+      alert('Livro atualizado com sucesso!');
 
       navigation.goBack();
 
     } catch (error) {
-      console.log(error);
+
+      console.log('STATUS:', error.response?.status);
+      console.log('DATA:', error.response?.data);
+      console.log('ERRO:', error.message);
+
+      alert('Erro ao atualizar livro');
     }
   };
 
@@ -55,31 +66,45 @@ export default function EditarLivroScreen({
         style={styles.input}
         value={titulo}
         onChangeText={setTitulo}
+        placeholder="Título"
       />
 
       <TextInput
         style={styles.input}
         value={autor}
         onChangeText={setAutor}
+        placeholder="Autor"
       />
 
       <TextInput
         style={styles.input}
         value={anoPublicacao}
         onChangeText={setAnoPublicacao}
+        keyboardType="numeric"
+        placeholder="Ano de publicação"
       />
 
-      <TextInput
-        style={styles.input}
-        value={status}
-        onChangeText={setStatus}
-      />
+      <View style={styles.pickerContainer}>
+        <Picker
+          selectedValue={status}
+          onValueChange={(itemValue) => setStatus(itemValue)}
+        >
+          <Picker.Item
+            label="Disponível"
+            value="disponivel"
+          />
+          <Picker.Item
+            label="Emprestado"
+            value="emprestado"
+          />
+        </Picker>
+      </View>
 
       <TouchableOpacity
         style={styles.botao}
         onPress={atualizarLivro}
       >
-        <Text>
+        <Text style={styles.textoBotao}>
           Atualizar
         </Text>
       </TouchableOpacity>
@@ -96,17 +121,34 @@ const styles = StyleSheet.create({
 
   titulo: {
     fontSize: 24,
+    fontWeight: 'bold',
     marginBottom: 20
   },
 
   input: {
     borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
     marginBottom: 10,
     padding: 10
   },
 
   botao: {
-    backgroundColor: '#ccc',
-    padding: 10
-  }
+    backgroundColor: '#4CAF50',
+    padding: 12,
+    borderRadius: 8
+  },
+
+  textoBotao: {
+    color: '#fff',
+    textAlign: 'center',
+    fontWeight: 'bold'
+  },
+  
+  pickerContainer: {
+  borderWidth: 1,
+  borderColor: '#ccc',
+  borderRadius: 8,
+  marginBottom: 10
+},
 });

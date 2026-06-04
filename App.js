@@ -1,9 +1,9 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import ListaLivrosScreen from './src/screens/ListaLivrosScreen';
-import CadastroLivroScreen from './src/screens/CadastroLivroScreen';
-import EditarLivroScreen from './src/screens/EditarLivroScreen';
+import ListaLivrosScreen from './screens/ListaLivrosScreen';
+import CadastroLivroScreen from './screens/CadastroLivroScreen';
+import EditarLivrosScreens from './screens/EditarLivrosScreens';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,7 +26,7 @@ export default function App() {
 
         <Stack.Screen
           name="EditarLivro"
-          component={EditarLivroScreen}
+          component={EditarLivrosScreens}
         />
 
       </Stack.Navigator>

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useCallback } from 'react';
+
 import {
   View,
   Text,
@@ -7,6 +8,7 @@ import {
   StyleSheet
 } from 'react-native';
 
+import { useFocusEffect } from '@react-navigation/native';
 import api from '../services/api';
 
 export default function ListaLivrosScreen({ navigation }) {
@@ -18,10 +20,13 @@ export default function ListaLivrosScreen({ navigation }) {
 
       const response = await api.get('/');
 
+      console.log('Dados recebidos:', response.data);
+      console.log('Quantidade:', response.data.length);
+
       setLivros(response.data);
 
     } catch (error) {
-      console.log(error);
+      console.log('Erro ao carregar livros:', error);
     }
   };
 
@@ -37,15 +42,21 @@ export default function ListaLivrosScreen({ navigation }) {
     }
   };
 
-  useEffect(() => {
-    carregarLivros();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      carregarLivros();
+    }, [])
+  );
 
   return (
     <View style={styles.container}>
 
       <Text style={styles.titulo}>
         Biblioteca
+      </Text>
+
+      <Text style={styles.contador}>
+        Livros encontrados: {livros.length}
       </Text>
 
       <TouchableOpacity
@@ -59,7 +70,12 @@ export default function ListaLivrosScreen({ navigation }) {
 
       <FlatList
         data={livros}
-        keyExtractor={(item) => item._id}
+        keyExtractor={(item) => item._id.toString()}
+        ListEmptyComponent={
+          <Text style={styles.vazio}>
+            Nenhum livro encontrado
+          </Text>
+        }
         renderItem={({ item }) => (
 
           <View style={styles.card}>
@@ -116,7 +132,11 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 20
+    marginBottom: 10
+  },
+
+  contador: {
+    marginBottom: 15
   },
 
   botao: {
@@ -129,14 +149,22 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
 
+  vazio: {
+    textAlign: 'center',
+    marginTop: 20
+  },
+
   card: {
     borderWidth: 1,
+    borderColor: '#ddd',
     padding: 10,
-    marginBottom: 10
+    marginBottom: 10,
+    borderRadius: 8
   },
 
   nome: {
-    fontWeight: 'bold'
+    fontWeight: 'bold',
+    fontSize: 16
   },
 
   editar: {
